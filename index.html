@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B4AA2">
+<title>Gudang · Rio Gadget Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{
+  --biru:#0B4AA2; --biru2:#1565D8; --biru-muda:#EAF2FF; --biru-garis:#D3E3FB;
+  --teks:#0F1E36; --abu:#5B6B82; --abu2:#94A3B8; --latar:#F4F7FC; --putih:#fff;
+  --hijau:#067647; --hijau-bg:#DCFAE6; --merah:#B42318; --merah-bg:#FDE2E1;
+  --kuning:#B54708; --kuning-bg:#FEF0C7; --ungu:#5925DC; --ungu-bg:#EBE9FE;
+  --r:14px; --bayang:0 1px 2px rgba(15,30,54,.06),0 4px 16px rgba(11,74,162,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--latar);color:var(--teks);font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px}
+button,input,select{font-family:inherit;font-size:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 14px 96px}
+/* header */
+header{background:linear-gradient(135deg,var(--biru) 0%,var(--biru2) 100%);color:#fff;padding:14px 0 54px;position:relative}
+header .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px;border:1px solid rgba(255,255,255,.25)}
+.brand h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.2px}
+.brand p{margin:1px 0 0;font-size:12px;opacity:.85}
+.hdr-act{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn-ikon{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:8px 10px;cursor:pointer;font-weight:600;font-size:12px;display:flex;gap:6px;align-items:center}
+.btn-ikon:active{transform:scale(.97)}
+.sinkron{font-size:11px;opacity:.85;text-align:right;line-height:1.3}
+main{margin-top:-40px;position:relative}
+/* cards */
+.card{background:var(--putih);border-radius:var(--r);box-shadow:var(--bayang);padding:14px;margin-bottom:12px;border:1px solid #E8EEF8}
+.card h3{margin:0 0 10px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card h3 small{font-weight:500;color:var(--abu);margin-left:auto;font-size:12px}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.stat{background:var(--putih);border-radius:var(--r);padding:12px;box-shadow:var(--bayang);border:1px solid #E8EEF8;cursor:pointer}
+.stat .lbl{font-size:11.5px;color:var(--abu);font-weight:600;display:flex;align-items:center;gap:6px}
+.stat .val{font-size:24px;font-weight:800;margin-top:4px;letter-spacing:-.5px}
+.stat .sub{font-size:11.5px;color:var(--abu);margin-top:2px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.stat.utama{background:linear-gradient(135deg,#fff 0%,var(--biru-muda) 100%);border-color:var(--biru-garis)}
+.stat.utama .val{color:var(--biru)}
+/* tabs bawah */
+nav.bawah{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E3EAF5;display:flex;justify-content:center;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+nav.bawah .in{max-width:780px;width:100%;display:flex}
+nav.bawah button{flex:1;background:none;border:0;padding:9px 4px 8px;color:var(--abu2);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+nav.bawah button svg{width:22px;height:22px}
+nav.bawah button.aktif{color:var(--biru)}
+nav.bawah button.aktif svg{stroke:var(--biru)}
+.hal{display:none}.hal.aktif{display:block}
+/* form */
+.baris{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inp,select.inp{border:1px solid #D5DEEC;border-radius:10px;padding:9px 11px;background:#fff;color:var(--teks);outline:none;min-width:0}
+.inp:focus{border-color:var(--biru2);box-shadow:0 0 0 3px rgba(21,101,216,.15)}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--biru);color:#fff}
+.btn-s{background:var(--biru-muda);color:var(--biru)}
+.btn-g{background:#fff;color:var(--teks);border:1px solid #D5DEEC}
+.btn-h{background:var(--hijau);color:#fff}
+.btn-m{background:var(--merah-bg);color:var(--merah)}
+.btn-blok{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.seg{display:flex;background:var(--biru-muda);border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;padding:8px 10px;border-radius:9px;font-weight:700;color:var(--biru);cursor:pointer;font-size:13px}
+.seg button.aktif{background:#fff;box-shadow:0 1px 3px rgba(11,74,162,.18)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #D5DEEC;background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:var(--abu);cursor:pointer}
+.chip.aktif{background:var(--biru);color:#fff;border-color:var(--biru)}
+/* tabel */
+.tbl-wrap{overflow-x:auto;border-radius:10px;border:1px solid #E3EAF5}
+table{border-collapse:collapse;width:100%;font-size:12.5px;white-space:nowrap}
+th{background:var(--biru);color:#fff;font-weight:700;padding:9px 10px;text-align:right;position:sticky;top:0}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;z-index:1}
+th:first-child{z-index:2}
+td{padding:8px 10px;border-bottom:1px solid #EEF2F8;text-align:right;background:#fff}
+tr:nth-child(even) td{background:#FAFCFF}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--biru-muda)}
+tr.total td{background:var(--biru-muda)!important;font-weight:800;color:var(--biru)}
+td.plus{color:var(--hijau);font-weight:700}
+td.min{color:var(--merah);font-weight:700}
+td.tebal{font-weight:800}
+td.nol{color:#C0CAD8}
+/* list unit */
+.unit{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #EEF2F8;align-items:flex-start}
+.unit:last-child{border-bottom:0}
+.unit .ik{width:36px;height:36px;border-radius:10px;background:var(--biru-muda);color:var(--biru);display:grid;place-items:center;font-weight:800;font-size:12px;flex-shrink:0}
+.unit .isi{flex:1;min-width:0}
+.unit .nm{font-weight:700;font-size:13.5px;line-height:1.3}
+.unit .mt{font-size:12px;color:var(--abu);margin-top:2px;line-height:1.45}
+.unit .kn{text-align:right;flex-shrink:0;font-size:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.3px}
+.tag{display:inline-block;padding:2px 7px;border-radius:6px;font-size:10.5px;font-weight:700}
+.t-ready{background:var(--hijau-bg);color:var(--hijau)}
+.t-stuck{background:var(--kuning-bg);color:var(--kuning)}
+.t-minus{background:var(--merah-bg);color:var(--merah)}
+.t-lain{background:#EEF2F8;color:var(--abu)}
+.t-order{background:var(--ungu-bg);color:var(--ungu)}
+/* bar */
+.bar-row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12.5px}
+.bar-row .nm{width:92px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.bar-row .bg{flex:1;height:10px;background:#EEF2F8;border-radius:6px;overflow:hidden}
+.bar-row .fl{height:100%;background:linear-gradient(90deg,var(--biru2),var(--biru));border-radius:6px}
+.bar-row .n{width:40px;text-align:right;font-weight:700}
+.kosong{text-align:center;color:var(--abu2);padding:22px 8px;font-size:13px}
+.catatan{font-size:11.5px;color:var(--abu);line-height:1.5;margin-top:8px}
+.peringatan{background:var(--kuning-bg);color:var(--kuning);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin-bottom:10px}
+/* opname */
+.reader-box{border-radius:14px;overflow:hidden;background:#0b1220;position:relative;max-width:420px;margin:0 auto}
+#reader{width:100%}
+#reader video{object-fit:cover}
+.progress{height:12px;background:#EEF2F8;border-radius:8px;overflow:hidden}
+.progress>div{height:100%;background:linear-gradient(90deg,#12B76A,var(--hijau));transition:width .3s}
+.big-num{font-size:30px;font-weight:800;letter-spacing:-1px}
+.hasil-scan{border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.45;display:none}
+.hasil-scan.ok{display:block;background:var(--hijau-bg);color:var(--hijau)}
+.hasil-scan.warn{display:block;background:var(--kuning-bg);color:var(--kuning)}
+.hasil-scan.err{display:block;background:var(--merah-bg);color:var(--merah)}
+.hasil-scan b{display:block;font-size:14px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(15,30,54,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.buka{display:flex}
+.modal .box{background:#fff;width:100%;max-width:780px;max-height:86vh;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));overflow:auto;animation:naik .2s ease}
+@keyframes naik{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.modal .box h3{margin:0 0 4px;font-size:16px}
+.modal .tutup{float:right;background:#EEF2F8;border:0;border-radius:9px;padding:6px 10px;font-weight:700;cursor:pointer}
+/* toast */
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%) translateY(-120%);background:var(--teks);color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;font-size:13px;z-index:60;transition:transform .25s;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#toast.tampil{transform:translateX(-50%) translateY(0)}
+#toast.ok{background:var(--hijau)}#toast.warn{background:var(--kuning)}#toast.err{background:var(--merah)}
+/* login */
+#login{position:fixed;inset:0;background:linear-gradient(160deg,var(--biru) 0%,var(--biru2) 55%,#3B82F6 100%);z-index:70;display:flex;align-items:center;justify-content:center;padding:20px}
+#login .box{background:#fff;border-radius:20px;padding:24px 20px;width:100%;max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+#login h2{margin:12px 0 2px;font-size:20px}
+#login p{margin:0 0 16px;color:var(--abu);font-size:13px}
+#login .logo{background:var(--biru);color:#fff;border:0;width:48px;height:48px;font-size:17px}
+#login label{font-size:12px;font-weight:700;color:var(--abu);display:block;margin:10px 0 5px}
+#login .inp{width:100%}
+.loading{position:fixed;inset:0;background:rgba(255,255,255,.75);display:none;align-items:center;justify-content:center;z-index:65;flex-direction:column;gap:10px;font-weight:600;color:var(--biru)}
+.loading.buka{display:flex}
+.spin{width:34px;height:34px;border:4px solid var(--biru-muda);border-top-color:var(--biru);border-radius:50%;animation:putar .8s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.sub-tab{display:flex;gap:6px;margin:10px 0 4px;overflow-x:auto}
+.sub-tab button{border:0;background:#EEF2F8;color:var(--abu);padding:7px 12px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}
+.sub-tab button.aktif{background:var(--biru);color:#fff}
+.mini-btn{border:0;border-radius:8px;padding:6px 10px;font-weight:700;font-size:11.5px;cursor:pointer}
+@media (max-width:420px){.stat .val{font-size:20px}.stat{padding:10px}.stat .sub{font-size:10.5px}}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="login">
+  <div class="box">
+    <div class="logo">RG</div>
+    <h2>Gudang Rio Gadget Store</h2>
+    <p>Rekap unit masuk, keluar, sisa stok &amp; stok opname</p>
+    <div id="lgUrlBox">
+      <label>URL Web App (dari Apps Script)</label>
+      <input class="inp" id="lgUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+    </div>
+    <label>Nama petugas</label>
+    <input class="inp" id="lgNama" placeholder="Contoh: Shita" autocomplete="name">
+    <label>PIN akses</label>
+    <input class="inp" id="lgPin" type="password" inputmode="numeric" placeholder="••••">
+    <button class="btn btn-p btn-blok" style="margin-top:16px" onclick="masuk()">Masuk</button>
+    <div id="lgErr" style="color:var(--merah);font-size:12.5px;margin-top:10px"></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="logo">RG</div>
+    <div class="brand">
+      <h1>Gudang</h1>
+      <p>Rio Gadget Store</p>
+    </div>
+    <div class="hdr-act">
+      <div class="sinkron" id="infoSinkron">–</div>
+      <button class="btn-ikon" onclick="keluar()" title="Keluar / ganti URL" style="padding:8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      </button>
+      <button class="btn-ikon" onclick="muatData(true)" title="Ambil data terbaru">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        Sinkron
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ RINGKASAN ============ -->
+<section class="hal aktif" id="hal-ringkasan">
+  <!-- STOK KESELURUHAN -->
+  <div class="grid g3" style="margin-bottom:10px">
+    <div class="stat utama" onclick="bukaStok('siap')">
+      <div class="lbl">Sisa Stok</div>
+      <div class="val" id="dbSisa">0</div>
+      <div class="sub">belum order &amp; kirim</div>
+    </div>
+    <div class="stat" onclick="bukaStok('order')">
+      <div class="lbl">Sdh Order</div>
+      <div class="val" id="dbOrder" style="color:var(--ungu)">0</div>
+      <div class="sub">belum dikirim</div>
+    </div>
+    <div class="stat" onclick="bukaStok('fisik')">
+      <div class="lbl">Total di Gudang</div>
+      <div class="val" id="dbFisik">0</div>
+      <div class="sub">fisik unit</div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-bottom:12px">
+    <div class="stat" style="cursor:default">
+      <div class="lbl"><span class="dot" style="background:var(--biru2)"></span>Nilai sisa stok</div>
+      <div class="val" id="dbNilai" style="font-size:19px">–</div>
+      <div class="sub" id="dbNilaiSub">harga beli</div>
+    </div>
+    <div class="stat" style="cursor:default">
+      <div class="lbl"><span class="dot" style="background:#12B76A"></span>Bulan ini</div>
+      <div class="val" id="dbBulan" style="font-size:19px">–</div>
+      <div class="sub" id="dbBulanSub">–</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Tren stok 30 hari <small id="dbTrenInfo"></small></h3>
+    <div id="dbTren"></div>
+    <div class="baris" style="gap:14px;font-size:11.5px;color:var(--abu);margin-top:4px">
+      <span><span class="dot" style="background:var(--biru)"></span> Stok di gudang</span>
+      <span><span class="dot" style="background:#12B76A"></span> Sisa stok</span>
+      <span><span class="dot" style="background:#86EFAC"></span> Masuk</span>
+      <span><span class="dot" style="background:#FCA5A5"></span> Keluar</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Sisa stok per brand <small id="rgBrandTot"></small></h3>
+    <div id="rgBrand"></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Per cabang</h3>
+      <div id="dbCabang"></div>
+    </div>
+    <div class="card">
+      <h3>Umur stok</h3>
+      <div id="rgUmur"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Per status</h3>
+    <div id="rgStatus"></div>
+  </div>
+  <div class="card">
+    <h3>Type terbanyak di sisa stok <small id="dbTypeInfo"></small></h3>
+    <div class="tbl-wrap"><table id="dbType"></table></div>
+  </div>
+
+  <!-- AKTIVITAS HARIAN -->
+  <div class="card" style="padding:10px 12px;margin-top:18px">
+    <div class="baris">
+      <span style="font-weight:800;color:var(--biru)">Aktivitas tanggal</span>
+      <input type="date" class="inp" id="rgTgl" onchange="renderRingkasan()" style="flex:1">
+      <button class="btn btn-s" onclick="setHariIni()">Hari ini</button>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-bottom:10px">
+    <div class="stat" onclick="detailHari(el('rgTgl').value)">
+      <div class="lbl"><span class="dot" style="background:#12B76A"></span>Unit Masuk</div>
+      <div class="val" id="rgMasuk">0</div>
+      <div class="sub" id="rgMasukRp">–</div>
+    </div>
+    <div class="stat" onclick="detailHari(el('rgTgl').value)">
+      <div class="lbl"><span class="dot" style="background:#F04438"></span>Unit Keluar</div>
+      <div class="val" id="rgKeluar">0</div>
+      <div class="sub" id="rgKeluarRp">–</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Unit masuk <small id="rgMasukTgl"></small></h3>
+    <div id="rgListMasuk"></div>
+  </div>
+  <div class="card">
+    <h3>Unit keluar ke customer <small id="rgKeluarTgl"></small></h3>
+    <div id="rgListKeluar"></div>
+  </div>
+</section>
+
+<!-- ============ REKAP ============ -->
+<section class="hal" id="hal-rekap">
+  <div class="card">
+    <div class="seg" style="margin-bottom:12px">
+      <button class="aktif" id="segHarian" onclick="modeRekap('harian')">Harian</button>
+      <button id="segBulanan" onclick="modeRekap('bulanan')">Bulanan</button>
+    </div>
+    <div id="fHarian" class="baris">
+      <input type="date" class="inp" id="rkDari" style="flex:1" onchange="renderRekap()">
+      <span style="color:var(--abu)">s/d</span>
+      <input type="date" class="inp" id="rkSampai" style="flex:1" onchange="renderRekap()">
+    </div>
+    <div id="fHarianCepat" class="chips" style="margin-top:8px">
+      <button class="chip" onclick="rentang('7')">7 hari</button>
+      <button class="chip" onclick="rentang('bulanIni')">Bulan ini</button>
+      <button class="chip" onclick="rentang('bulanLalu')">Bulan lalu</button>
+      <button class="chip" onclick="rentang('30')">30 hari</button>
+    </div>
+    <div id="fBulanan" class="baris" style="display:none">
+      <span style="font-weight:700">Tahun</span>
+      <select class="inp" id="rkTahun" onchange="renderRekap()" style="flex:1"></select>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:12px" id="rkKartu"></div>
+
+  <div class="card">
+    <h3 id="rkJudul">Rekap harian</h3>
+    <div class="tbl-wrap" style="max-height:62vh;overflow:auto">
+      <table id="rkTabel"></table>
+    </div>
+    <div class="catatan">
+      Ketuk baris untuk melihat daftar unitnya. <b>Stok Akhir</b> = unit sudah diterima &amp; belum dikirim.
+      <b>Sdh Order</b> = sudah ada Tgl Order tapi belum dikirim. <b>Sisa Stok</b> = Stok Akhir − Sdh Order (belum order &amp; belum kirim).
+    </div>
+    <div class="baris" style="margin-top:12px">
+      <button class="btn btn-p" style="flex:1" onclick="bukaSheet()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18"/></svg>
+        Buka Spreadsheet Gudang
+      </button>
+      <button class="btn btn-g" style="flex:1" onclick="unduhCsv()">Unduh CSV</button>
+    </div>
+  </div>
+  <div id="rkAnomali"></div>
+</section>
+
+<!-- ============ STOK ============ -->
+<section class="hal" id="hal-stok">
+  <div class="card">
+    <div class="seg" style="margin-bottom:10px">
+      <button id="stSiap" class="aktif" onclick="kategoriStok('siap')">Sisa Stok</button>
+      <button id="stOrder" onclick="kategoriStok('order')">Sdh Order</button>
+      <button id="stFisik" onclick="kategoriStok('fisik')">Semua di Gudang</button>
+    </div>
+    <input class="inp" id="stCari" placeholder="Cari type, IMEI, cabang, keterangan…" style="width:100%" oninput="renderStok()">
+    <div class="chips" id="stChips" style="margin-top:8px"></div>
+    <div class="baris" style="margin-top:8px">
+      <select class="inp" id="stUrut" onchange="renderStok()" style="flex:1">
+        <option value="baru">Terbaru diterima</option>
+        <option value="lama">Paling lama di gudang</option>
+        <option value="type">Nama type A–Z</option>
+        <option value="harga">Harga beli tertinggi</option>
+      </select>
+      <select class="inp" id="stCabang" onchange="renderStok()" style="flex:1"></select>
+    </div>
+  </div>
+  <div class="card">
+    <h3 id="stJudul">Sisa stok</h3>
+    <div id="stList"></div>
+    <div style="text-align:center;margin-top:8px"><button class="btn btn-s" id="stLebih" onclick="stLimit+=150;renderStok()" style="display:none">Tampilkan lebih banyak</button></div>
+  </div>
+</section>
+
+<!-- ============ OPNAME ============ -->
+<section class="hal" id="hal-opname">
+  <!-- belum mulai -->
+  <div id="opMulai">
+    <div class="card">
+      <h3>Mulai Stok Opname</h3>
+      <p class="catatan" style="margin-top:0">Daftar unit yang harus ada di gudang diambil dari TRANSAKSI saat sesi dimulai. Scan IMEI tiap unit pakai kamera HP; unit yang tidak terscan dihitung <b>Tidak Ditemukan</b>.</p>
+      <label style="font-size:12px;font-weight:700;color:var(--abu)">Cakupan unit</label>
+      <div class="seg" style="margin:6px 0 10px">
+        <button class="aktif" id="opCkSiap" onclick="cakupan('siap')">Sisa stok saja</button>
+        <button id="opCkFisik" onclick="cakupan('fisik')">+ Sdh order blm kirim</button>
+      </div>
+      <label style="font-size:12px;font-weight:700;color:var(--abu)">Status unit yang dicek</label>
+      <div class="chips" id="opStatus" style="margin:6px 0 10px"></div>
+      <label style="font-size:12px;font-weight:700;color:var(--abu)">Cabang</label>
+      <select class="inp" id="opCabang" style="width:100%;margin:6px 0 12px" onchange="hitungCakupan()"></select>
+      <div class="peringatan" id="opInfo">–</div>
+      <button class="btn btn-p btn-blok" onclick="mulaiOpname()">Mulai Stok Opname</button>
+    </div>
+    <div class="card">
+      <h3>Riwayat opname <small><button class="mini-btn btn-s" onclick="muatRiwayat()">Muat</button></small></h3>
+      <div id="opRiwayat"><div class="kosong">Ketuk "Muat" untuk melihat riwayat</div></div>
+    </div>
+  </div>
+
+  <!-- sedang berjalan -->
+  <div id="opJalan" style="display:none">
+    <div class="card">
+      <div class="baris" style="justify-content:space-between">
+        <div>
+          <div style="font-size:12px;color:var(--abu);font-weight:600" id="opIdSesi">–</div>
+          <div class="big-num"><span id="opAda" style="color:var(--hijau)">0</span><span style="color:var(--abu2);font-size:20px"> / <span id="opTotal">0</span></span></div>
+          <div style="font-size:12px;color:var(--abu)">unit sudah dicek</div>
+        </div>
+        <div style="text-align:right">
+          <div class="tag t-minus" id="opSisaTag">0 belum</div><br>
+          <div class="tag t-stuck" id="opAsingTag" style="margin-top:5px">0 tidak terdaftar</div>
+        </div>
+      </div>
+      <div class="progress" style="margin-top:10px"><div id="opBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="reader-box" id="readerBox" style="display:none"><div id="reader"></div></div>
+      <div class="baris" style="margin-top:10px">
+        <button class="btn btn-p" style="flex:1" id="btnKamera" onclick="toggleKamera()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>
+          <span>Buka Kamera Scan</span>
+        </button>
+      </div>
+      <div class="baris" style="margin-top:8px">
+        <input class="inp mono" id="opManual" inputmode="numeric" placeholder="Ketik IMEI (min. 5 angka terakhir)" style="flex:1" onkeydown="if(event.key==='Enter')cekManual()">
+        <button class="btn btn-s" onclick="cekManual()">Cek</button>
+      </div>
+      <div class="hasil-scan" id="opHasil"></div>
+    </div>
+
+    <div class="card">
+      <div class="sub-tab">
+        <button class="aktif" data-t="belum" onclick="tabOpname('belum')">Belum dicek <span id="cBelum"></span></button>
+        <button data-t="ada" onclick="tabOpname('ada')">Ada <span id="cAda"></span></button>
+        <button data-t="asing" onclick="tabOpname('asing')">Tidak terdaftar <span id="cAsing"></span></button>
+      </div>
+      <input class="inp" id="opCari" placeholder="Cari type / IMEI…" style="width:100%;margin:6px 0" oninput="renderOpList()">
+      <div id="opList"></div>
+    </div>
+
+    <div class="baris">
+      <button class="btn btn-m" style="flex:1" onclick="batalOpname()">Batalkan sesi</button>
+      <button class="btn btn-h" style="flex:2" onclick="selesaiOpname()">Selesai &amp; Simpan</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- NAV -->
+<nav class="bawah"><div class="in">
+  <button class="aktif" data-h="ringkasan" onclick="buka('ringkasan')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+  <button data-h="rekap" onclick="buka('rekap')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Rekap</button>
+  <button data-h="stok" onclick="buka('stok')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Stok</button>
+  <button data-h="opname" onclick="buka('opname')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>Stok Opname</button>
+</div></nav>
+
+<div class="modal" id="modal" onclick="if(event.target===this)tutupModal()"><div class="box" id="modalBox"></div></div>
+<div id="toast"></div>
+<div class="loading" id="loading"><div class="spin"></div><div id="loadingTeks">Memuat data…</div></div>
+
+<script>
+/* =========================================================
+   KONFIGURASI — tempel URL Web App Apps Script di sini
+   ========================================================= */
+// Boleh dikosongkan: URL bisa ditempel di layar login aplikasi (disimpan di HP).
+const API_URL_BAWAAN = '';
+let API_URL = API_URL_BAWAAN;
+
+/* ================== STATE ================== */
+let PIN = '', PETUGAS = '', URL_SHEET = '';
+let UNITS = [];           // semua unit TRANSAKSI
+let WAKTU_DATA = '';
+let rekapMode = 'harian', rekapTabel = null;
+let stKategori = 'siap', stStatus = 'Semua', stLimit = 150;
+let opCakupan = 'siap', opStatusPilih = null;
+let SESI = null, opTab = 'belum';
+let scanner = null, kameraAktif = false, lastCode = '', lastTime = 0;
+const LS_SESI = 'gudang_opname_v1', LS_LOGIN = 'gudang_login_v1';
+
+/* ================== UTIL ================== */
+const el = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => (n || 0).toLocaleString('id-ID');
+const rp = n => 'Rp ' + fmt(Math.round(n || 0));
+const rpPendek = n => { n = n || 0; if (n >= 1e9) return 'Rp ' + (n / 1e9).toLocaleString('id-ID', {maximumFractionDigits: 2}) + ' M'; if (n >= 1e6) return 'Rp ' + (n / 1e6).toLocaleString('id-ID', {maximumFractionDigits: 1}) + ' jt'; return rp(n); };
+const BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const BLN_PJ = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const HARI = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+function dayIdx(ymd){ if(!ymd) return null; const [y,m,d] = ymd.split('-').map(Number); return Math.floor(Date.UTC(y, m-1, d) / 864e5); }
+function idxYmd(i){ const d = new Date(i * 864e5); return d.getUTCFullYear() + '-' + String(d.getUTCMonth()+1).padStart(2,'0') + '-' + String(d.getUTCDate()).padStart(2,'0'); }
+function tglPendek(ymd){ if(!ymd) return '-'; const [y,m,d] = ymd.split('-').map(Number); return d + ' ' + BLN[m-1] + ' ' + String(y).slice(2); }
+function tglHari(ymd){ const [y,m,d] = ymd.split('-').map(Number); const w = new Date(Date.UTC(y,m-1,d)).getUTCDay(); return HARI[w] + ', ' + d + ' ' + BLN[m-1]; }
+function hariIni(){ const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth()+1).padStart(2,'0') + '-' + String(n.getDate()).padStart(2,'0'); }
+function jamSekarang(){ return new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit', second:'2-digit'}); }
+const digits = s => String(s || '').replace(/\D/g, '');
+function lsGet(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
+function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+
+let toastT;
+function toast(msg, jenis){ const t = el('toast'); t.className = 'tampil ' + (jenis || ''); t.textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => t.className = '', 2600); }
+function loading(on, teks){ el('loading').classList.toggle('buka', !!on); if (teks) el('loadingTeks').textContent = teks; }
+function bukaModal(html){ el('modalBox').innerHTML = '<button class="tutup" onclick="tutupModal()">Tutup</button>' + html; el('modal').classList.add('buka'); }
+function tutupModal(){ el('modal').classList.remove('buka'); }
+
+function tagStatus(s){
+  const k = (s || '').toLowerCase();
+  const c = k === 'ready' ? 't-ready' : k === 'stuck' ? 't-stuck' : k === 'minus' ? 't-minus' : 't-lain';
+  return '<span class="tag ' + c + '">' + esc(s || '-') + '</span>';
+}
+
+/* ================== API ================== */
+async function api(action, payload){
+  if (!API_URL || !/^https:\/\/script\.google(usercontent)?\.com\//.test(API_URL)) throw new Error('URL Web App belum benar. Tempel URL yang berakhiran /exec');
+  let res;
+  if (payload) {
+    res = await fetch(API_URL, { method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({ action, pin: PIN }, payload)) });
+  } else {
+    res = await fetch(API_URL + '?action=' + encodeURIComponent(action) + '&pin=' + encodeURIComponent(PIN) + '&_=' + Date.now());
+  }
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.error || 'Gagal');
+  return j.data;
+}
+
+/* ================== LOGIN ================== */
+async function masuk(){
+  PETUGAS = el('lgNama').value.trim(); PIN = el('lgPin').value.trim();
+  if (!API_URL_BAWAAN) API_URL = el('lgUrl').value.trim();
+  if (!PETUGAS || !PIN) { el('lgErr').textContent = 'Isi nama dan PIN.'; return; }
+  el('lgErr').textContent = '';
+  loading(true, 'Memeriksa PIN…');
+  try {
+    await api('ping');
+    lsSet(LS_LOGIN, { nama: PETUGAS, pin: PIN, url: API_URL });
+    el('login').style.display = 'none';
+    await muatData();
+  } catch (e) { el('lgErr').textContent = e.message; }
+  loading(false);
+}
+
+function keluar(){
+  if (SESI) { toast('Selesaikan atau batalkan sesi opname dulu', 'warn'); return; }
+  const lg = lsGet(LS_LOGIN) || {};
+  lsSet(LS_LOGIN, { nama: lg.nama || '', url: lg.url || '' });
+  el('lgPin').value = ''; el('login').style.display = 'flex';
+}
+
+/* ================== DATA ================== */
+async function muatData(sinkron){
+  loading(true, sinkron ? 'Menyalin data terbaru dari TRANSAKSI…' : 'Memuat data gudang…');
+  try {
+    const d = await api(sinkron ? 'sync' : 'data');
+    if (d.urlSheet) URL_SHEET = d.urlSheet;
+    UNITS = d.units.map(a => {
+      const u = { row:a[0], masuk:a[1], order:a[2], kirim:a[3], status:a[4], cabang:a[5], brand:a[6], type:a[7], kel:a[8],
+                  imei:a[9], hb:a[10], cust:a[11], hj:a[12], ket:a[13], operator:'', sj:'' };
+      u.mI = dayIdx(u.masuk); u.oI = dayIdx(u.order); u.kI = dayIdx(u.kirim);
+      u.siap = !u.order && !u.kirim;
+      u.booked = !!u.order && !u.kirim;
+      u.fisik = !u.kirim;
+      // valid untuk rekap historis: punya tgl masuk & (belum kirim atau kirim >= masuk)
+      u.valid = u.mI !== null && (u.kI === null || u.kI >= u.mI);
+      u.imeiD = digits(u.imei);
+      return u;
+    });
+    WAKTU_DATA = d.waktu;
+    el('infoSinkron').innerHTML = fmt(UNITS.length) + ' unit<br>sinkron ' + esc(String(d.waktu).slice(5, 16).replace(' ', ' • '));
+    siapkanFilter();
+    renderSemua();
+    if (sinkron) toast('Data terbaru dari TRANSAKSI sudah disalin', 'ok');
+  } catch (e) {
+    toast(e.message, 'err');
+    if (/PIN/i.test(e.message)) { lsDel(LS_LOGIN); el('login').style.display = 'flex'; }
+  }
+  loading(false);
+}
+
+function siapkanFilter(){
+  const cabang = [...new Set(UNITS.filter(u => u.fisik).map(u => u.cabang).filter(Boolean))].sort();
+  const opsi = '<option value="">Semua cabang</option>' + cabang.map(c => '<option>' + esc(c) + '</option>').join('');
+  el('stCabang').innerHTML = opsi; el('opCabang').innerHTML = opsi;
+  const tahun = [...new Set(UNITS.map(u => (u.masuk || '').slice(0, 4)).filter(Boolean))].sort().reverse();
+  const thIni = hariIni().slice(0, 4);
+  if (!tahun.includes(thIni)) tahun.unshift(thIni);
+  el('rkTahun').innerHTML = tahun.map(t => '<option' + (t === thIni ? ' selected' : '') + '>' + t + '</option>').join('');
+}
+
+function renderSemua(){ renderRingkasan(); renderRekap(); renderStok(); renderOpnameMulai(); }
+
+/* ================== NAV ================== */
+function buka(h){
+  document.querySelectorAll('.hal').forEach(s => s.classList.toggle('aktif', s.id === 'hal-' + h));
+  document.querySelectorAll('nav.bawah button').forEach(b => b.classList.toggle('aktif', b.dataset.h === h));
+  if (h !== 'opname' && kameraAktif) stopKamera();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ================== RINGKASAN ================== */
+function setHariIni(){ el('rgTgl').value = hariIni(); renderRingkasan(); }
+
+function renderRingkasan(){
+  if (!UNITS.length) return;
+  const hi = dayIdx(hariIni());
+  // --- stok keseluruhan ---
+  const siap = UNITS.filter(u => u.siap), booked = UNITS.filter(u => u.booked);
+  const nSiap = siap.reduce((a, u) => a + u.hb, 0), nBook = booked.reduce((a, u) => a + u.hb, 0);
+  el('dbSisa').textContent = fmt(siap.length);
+  el('dbOrder').textContent = fmt(booked.length);
+  el('dbFisik').textContent = fmt(siap.length + booked.length);
+  el('dbNilai').textContent = rpPendek(nSiap);
+  el('dbNilaiSub').textContent = 'semua di gudang ' + rpPendek(nSiap + nBook);
+  const awalBln = dayIdx(hariIni().slice(0, 8) + '01');
+  const mB = UNITS.filter(u => u.mI !== null && u.mI >= awalBln && u.mI <= hi).length;
+  const kB = UNITS.filter(u => u.kI !== null && u.kI >= awalBln && u.kI <= hi);
+  el('dbBulan').innerHTML = '<span style="color:var(--hijau)">+' + fmt(mB) + '</span> / <span style="color:var(--merah)">−' + fmt(kB.length) + '</span>';
+  el('dbBulanSub').textContent = 'masuk / keluar · jual ' + rpPendek(kB.reduce((a, u) => a + u.hj, 0));
+
+  renderTren(hi);
+  barList('rgBrand', hitung(siap, u => u.brand || '-'), 10);
+  el('rgBrandTot').textContent = fmt(siap.length) + ' unit';
+  barList('dbCabang', hitung(siap, u => u.cabang || '-'), 6);
+  barList('rgStatus', hitung(siap, u => u.status || '-'), 6);
+  const umur = { '0–7 hari': 0, '8–30 hari': 0, '31–90 hari': 0, '> 90 hari': 0, 'Tanpa tgl': 0 };
+  siap.forEach(u => { if (u.mI === null) { umur['Tanpa tgl']++; return; } const d = hi - u.mI; umur[d <= 7 ? '0–7 hari' : d <= 30 ? '8–30 hari' : d <= 90 ? '31–90 hari' : '> 90 hari']++; });
+  barList('rgUmur', Object.entries(umur).filter(e => e[1] > 0), 6);
+
+  // type terbanyak
+  const g = {};
+  siap.forEach(u => { const k = u.type; if (!g[k]) g[k] = { type: k, brand: u.brand, n: 0, nilai: 0, tua: 0 }; g[k].n++; g[k].nilai += u.hb; if (u.mI !== null) g[k].tua = Math.max(g[k].tua, hi - u.mI); });
+  const tipe = Object.values(g).sort((a, b) => b.n - a.n);
+  el('dbTypeInfo').textContent = tipe.length + ' type';
+  el('dbType').innerHTML = '<thead><tr><th>Type</th><th>Qty</th><th>Nilai</th><th>Terlama</th></tr></thead><tbody>' +
+    tipe.slice(0, 15).map(t => '<tr onclick="el(\'stCari\').value=\'' + esc(t.type).replace(/'/g, '') + '\';bukaStok(\'siap\')"><td>' + esc(t.type) + '</td><td class="tebal">' + t.n + '</td><td>' + rpPendek(t.nilai) + '</td><td>' + t.tua + ' hr</td></tr>').join('') + '</tbody>';
+
+  // --- aktivitas tanggal ---
+  const tgl = el('rgTgl').value || hariIni();
+  const di = dayIdx(tgl);
+  const masuk = UNITS.filter(u => u.mI === di);
+  const keluar = UNITS.filter(u => u.kI === di);
+  el('rgMasuk').textContent = fmt(masuk.length);
+  el('rgMasukRp').textContent = rpPendek(masuk.reduce((a, u) => a + u.hb, 0)) + ' (beli)';
+  el('rgKeluar').textContent = fmt(keluar.length);
+  el('rgKeluarRp').textContent = rpPendek(keluar.reduce((a, u) => a + u.hj, 0)) + ' (jual)';
+  el('rgMasukTgl').textContent = tglHari(tgl);
+  el('rgKeluarTgl').textContent = tglHari(tgl);
+  el('rgListMasuk').innerHTML = masuk.length ? masuk.map(u => kartuUnit(u, 'masuk')).join('') : '<div class="kosong">Tidak ada unit masuk</div>';
+  el('rgListKeluar').innerHTML = keluar.length ? kelompokCustomer(keluar) : '<div class="kosong">Tidak ada unit keluar</div>';
+}
+
+/** Grafik SVG tren 30 hari: garis stok & sisa stok, batang masuk/keluar. */
+function renderTren(hi){
+  const V = UNITS.filter(u => u.valid);
+  const hari = []; for (let d = hi - 29; d <= hi; d++) hari.push(d);
+  const data = hari.map(d => { const p = posisiStok(d, V); let m = 0, k = 0; for (const u of V) { if (u.mI === d) m++; if (u.kI === d) k++; } return { d, fisik: p.fisik, siap: p.siap, m, k }; });
+  const W = 700, H = 220, pl = 34, pr = 8, pt = 10, pb = 26, cw = W - pl - pr, ch = H - pt - pb;
+  const maxS = Math.max(1, ...data.map(x => x.fisik)), maxB = Math.max(1, ...data.map(x => Math.max(x.m, x.k)));
+  const minS = Math.max(0, Math.min(...data.map(x => x.siap)) - 5);
+  const X = i => pl + cw * (i + 0.5) / data.length;
+  const Y = v => pt + ch - ch * (v - minS) / (maxS - minS || 1);
+  const bw = cw / data.length / 2 - 1.5, bh = v => ch * 0.35 * v / maxB;
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" font-family="inherit">';
+  for (let i = 0; i <= 4; i++) { const v = minS + (maxS - minS) * i / 4, y = Y(v); svg += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '" stroke="#EEF2F8"/><text x="' + (pl - 5) + '" y="' + (y + 4) + '" font-size="10" fill="#94A3B8" text-anchor="end">' + Math.round(v) + '</text>'; }
+  data.forEach((x, i) => {
+    const bx = X(i);
+    if (x.m) svg += '<rect x="' + (bx - bw - 0.5) + '" y="' + (pt + ch - bh(x.m)) + '" width="' + bw + '" height="' + bh(x.m) + '" fill="#86EFAC" rx="1.5"><title>Masuk ' + x.m + '</title></rect>';
+    if (x.k) svg += '<rect x="' + (bx + 0.5) + '" y="' + (pt + ch - bh(x.k)) + '" width="' + bw + '" height="' + bh(x.k) + '" fill="#FCA5A5" rx="1.5"><title>Keluar ' + x.k + '</title></rect>';
+    if (i % 5 === 4 || i === 0) { const t = idxYmd(x.d).split('-'); svg += '<text x="' + bx + '" y="' + (H - 8) + '" font-size="10" fill="#94A3B8" text-anchor="middle">' + (+t[2]) + ' ' + BLN[+t[1] - 1] + '</text>'; }
+  });
+  const garis = (key, warna) => '<polyline fill="none" stroke="' + warna + '" stroke-width="2.4" stroke-linejoin="round" points="' + data.map((x, i) => X(i).toFixed(1) + ',' + Y(x[key]).toFixed(1)).join(' ') + '"/>';
+  svg += garis('fisik', '#0B4AA2') + garis('siap', '#12B76A');
+  const akhir = data[data.length - 1];
+  svg += '<circle cx="' + X(data.length - 1) + '" cy="' + Y(akhir.fisik) + '" r="3.5" fill="#0B4AA2"/><circle cx="' + X(data.length - 1) + '" cy="' + Y(akhir.siap) + '" r="3.5" fill="#12B76A"/>';
+  svg += '</svg>';
+  el('dbTren').innerHTML = svg;
+  const awal = data[0];
+  const sel = akhir.fisik - awal.fisik;
+  el('dbTrenInfo').textContent = (sel >= 0 ? '+' : '') + sel + ' unit dlm 30 hari';
+}
+
+function hitung(arr, fn){ const m = {}; arr.forEach(u => { const k = fn(u); m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); }
+function barList(id, entries, maks, urut = true){
+  if (!entries.length) { el(id).innerHTML = '<div class="kosong">–</div>'; return; }
+  let e = entries.slice(0, maks);
+  if (entries.length > maks) e.push(['Lainnya', entries.slice(maks).reduce((a, x) => a + x[1], 0)]);
+  const max = Math.max(...e.map(x => x[1]));
+  el(id).innerHTML = e.map(([k, n]) => '<div class="bar-row"><div class="nm" title="' + esc(k) + '">' + esc(k) + '</div><div class="bg"><div class="fl" style="width:' + (n / max * 100) + '%"></div></div><div class="n">' + fmt(n) + '</div></div>').join('');
+}
+
+function kartuUnit(u, mode){
+  const hi = dayIdx(hariIni());
+  let kanan = '';
+  if (mode === 'masuk') kanan = '<div style="font-weight:700">' + rpPendek(u.hb) + '</div><div style="color:var(--abu)">' + esc(u.cabang) + '</div>';
+  else if (mode === 'keluar') kanan = '<div style="font-weight:700">' + rpPendek(u.hj) + '</div><div style="color:var(--abu)">' + esc(u.sj || '') + '</div>';
+  else { const umur = u.mI !== null ? (hi - u.mI) + ' hr' : '-'; kanan = '<div style="font-weight:700">' + umur + '</div><div style="color:var(--abu)">' + rpPendek(u.hb) + '</div>'; }
+  const info = mode === 'keluar'
+    ? 'IMEI <span class="mono">' + esc(u.imei || '-') + '</span> · ' + esc(u.cust || '-') + ' · kirim ' + tglPendek(u.kirim)
+    : 'IMEI <span class="mono">' + esc(u.imei || '-') + '</span> · ' + esc(u.cabang || '-') + ' · terima ' + tglPendek(u.masuk);
+  const ket = u.ket && u.ket !== '-' ? '<br><i>' + esc(u.ket) + '</i>' : '';
+  const ord = u.booked ? ' <span class="tag t-order">Order ' + tglPendek(u.order) + ' · ' + esc(u.cust || '') + '</span>' : '';
+  return '<div class="unit"><div class="ik">' + esc((u.brand || '?').slice(0, 2).toUpperCase()) + '</div><div class="isi"><div class="nm">' + esc(u.type) +
+    ' <span style="color:var(--abu);font-weight:500">' + esc(u.kel) + '</span></div><div class="mt">' + tagStatus(u.status) + ord + ' ' + info + ket +
+    '</div></div><div class="kn">' + kanan + '</div></div>';
+}
+
+function kelompokCustomer(list){
+  const g = {}; list.forEach(u => { const k = u.cust || '(tanpa customer)'; (g[k] = g[k] || []).push(u); });
+  return Object.entries(g).sort((a, b) => b[1].length - a[1].length).map(([c, arr]) =>
+    '<div style="margin:6px 0 2px;font-weight:800;color:var(--biru);display:flex;justify-content:space-between"><span>' + esc(c) + '</span><span>' + arr.length + ' unit · ' + rpPendek(arr.reduce((a, u) => a + u.hj, 0)) + '</span></div>' +
+    arr.map(u => kartuUnit(u, 'keluar')).join('')).join('');
+}
+
+/* ================== REKAP ================== */
+function modeRekap(m){
+  rekapMode = m;
+  el('segHarian').classList.toggle('aktif', m === 'harian'); el('segBulanan').classList.toggle('aktif', m === 'bulanan');
+  el('fHarian').style.display = m === 'harian' ? 'flex' : 'none';
+  el('fHarianCepat').style.display = m === 'harian' ? 'flex' : 'none';
+  el('fBulanan').style.display = m === 'bulanan' ? 'flex' : 'none';
+  renderRekap();
+}
+
+function rentang(k){
+  const h = hariIni(), hi = dayIdx(h); let a, b = h;
+  if (k === '7') a = idxYmd(hi - 6);
+  else if (k === '30') a = idxYmd(hi - 29);
+  else if (k === 'bulanIni') a = h.slice(0, 8) + '01';
+  else if (k === 'bulanLalu') { const [y, m] = h.split('-').map(Number); const py = m === 1 ? y - 1 : y, pm = m === 1 ? 12 : m - 1; a = py + '-' + String(pm).padStart(2, '0') + '-01'; b = idxYmd(dayIdx(h.slice(0, 8) + '01') - 1); }
+  el('rkDari').value = a; el('rkSampai').value = b; renderRekap();
+}
+
+/** Hitung posisi stok di akhir hari d (index hari). */
+function posisiStok(d, V){
+  let fisik = 0, order = 0, nilai = 0;
+  for (const u of V) {
+    if (u.mI <= d && (u.kI === null || u.kI > d)) { fisik++; nilai += u.hb; if (u.oI !== null && u.oI <= d) order++; }
+  }
+  return { fisik, order, siap: fisik - order, nilai };
+}
+
+/** Rekap satu periode [a..b] (index hari). */
+function rekapPeriode(a, b, V){
+  const awal = posisiStok(a - 1, V), akhir = posisiStok(b, V);
+  let masuk = 0, keluar = 0, nMasuk = 0, nKeluar = 0;
+  for (const u of V) {
+    if (u.mI >= a && u.mI <= b) { masuk++; nMasuk += u.hb; }
+    if (u.kI !== null && u.kI >= a && u.kI <= b) { keluar++; nKeluar += u.hj; }
+  }
+  return { awal: awal.fisik, masuk, keluar, akhir: akhir.fisik, order: akhir.order, siap: akhir.siap, nMasuk, nKeluar, nStok: akhir.nilai };
+}
+
+function renderRekap(){
+  if (!UNITS.length) return;
+  const V = UNITS.filter(u => u.valid);
+  const hi = dayIdx(hariIni());
+  let baris = [], judul;
+  if (rekapMode === 'harian') {
+    if (!el('rkDari').value) rentang('bulanIni');
+    let a = dayIdx(el('rkDari').value), b = Math.min(dayIdx(el('rkSampai').value), hi);
+    if (b < a) [a, b] = [b, a];
+    if (b - a > 400) { a = b - 400; toast('Rentang dibatasi 400 hari', 'warn'); }
+    for (let d = a; d <= b; d++) { const r = rekapPeriode(d, d, V); r.label = tglHari(idxYmd(d)); r.key = idxYmd(d); r.a = d; r.b = d; baris.push(r); }
+    judul = 'Rekap harian · ' + tglPendek(idxYmd(a)) + ' – ' + tglPendek(idxYmd(b));
+  } else {
+    const th = +el('rkTahun').value;
+    for (let m = 0; m < 12; m++) {
+      const a = dayIdx(th + '-' + String(m + 1).padStart(2, '0') + '-01');
+      if (a > hi) break;
+      const b = Math.min(dayIdx(m === 11 ? (th + 1) + '-01-01' : th + '-' + String(m + 2).padStart(2, '0') + '-01') - 1, hi);
+      const r = rekapPeriode(a, b, V); r.label = BLN_PJ[m] + ' ' + th; r.key = th + '-' + (m + 1); r.a = a; r.b = b; baris.push(r);
+    }
+    judul = 'Rekap bulanan · ' + th;
+  }
+  el('rkJudul').textContent = judul;
+
+  const tot = baris.length ? {
+    awal: baris[0].awal, akhir: baris[baris.length - 1].akhir, order: baris[baris.length - 1].order, siap: baris[baris.length - 1].siap,
+    masuk: baris.reduce((s, r) => s + r.masuk, 0), keluar: baris.reduce((s, r) => s + r.keluar, 0),
+    nMasuk: baris.reduce((s, r) => s + r.nMasuk, 0), nKeluar: baris.reduce((s, r) => s + r.nKeluar, 0), nStok: baris[baris.length - 1].nStok
+  } : null;
+
+  // kartu ringkas periode
+  el('rkKartu').innerHTML = tot ? [
+    ['Total masuk', fmt(tot.masuk) + ' unit', rpPendek(tot.nMasuk) + ' (beli)', '#12B76A'],
+    ['Total keluar', fmt(tot.keluar) + ' unit', rpPendek(tot.nKeluar) + ' (jual)', '#F04438'],
+    ['Stok awal periode', fmt(tot.awal) + ' unit', 'di gudang', '#94A3B8'],
+    ['Stok akhir periode', fmt(tot.akhir) + ' unit', fmt(tot.siap) + ' sisa stok · ' + fmt(tot.order) + ' sdh order', '#1565D8']
+  ].map(k => '<div class="stat" style="cursor:default"><div class="lbl"><span class="dot" style="background:' + k[3] + '"></span>' + k[0] + '</div><div class="val" style="font-size:20px">' + k[1] + '</div><div class="sub">' + k[2] + '</div></div>').join('') : '';
+
+  const H = [rekapMode === 'harian' ? 'Tanggal' : 'Bulan', 'Stok Awal', 'Masuk', 'Keluar', 'Stok Akhir', 'Sdh Order', 'Sisa Stok', 'Nilai Masuk', 'Nilai Keluar', 'Nilai Stok'];
+  const sel = (n, cls) => '<td class="' + (n ? cls : 'nol') + '">' + fmt(n) + '</td>';
+  const tampil = rekapMode === 'harian' ? baris.slice().reverse() : baris;
+  let html = '<thead><tr>' + H.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>';
+  html += tampil.map(r => '<tr onclick="detailPeriode(' + r.a + ',' + r.b + ',\'' + esc(r.label) + '\')"><td>' + esc(r.label) + '</td><td>' + fmt(r.awal) + '</td>' +
+    sel(r.masuk, 'plus') + sel(r.keluar, 'min') + '<td class="tebal">' + fmt(r.akhir) + '</td><td>' + fmt(r.order) + '</td><td>' + fmt(r.siap) + '</td>' +
+    '<td>' + rpPendek(r.nMasuk) + '</td><td>' + rpPendek(r.nKeluar) + '</td><td>' + rpPendek(r.nStok) + '</td></tr>').join('');
+  if (tot) html += '<tr class="total"><td>TOTAL</td><td>' + fmt(tot.awal) + '</td><td>' + fmt(tot.masuk) + '</td><td>' + fmt(tot.keluar) + '</td><td>' + fmt(tot.akhir) + '</td><td>' + fmt(tot.order) + '</td><td>' + fmt(tot.siap) + '</td><td>' + rpPendek(tot.nMasuk) + '</td><td>' + rpPendek(tot.nKeluar) + '</td><td>' + rpPendek(tot.nStok) + '</td></tr>';
+  html += '</tbody>';
+  el('rkTabel').innerHTML = html;
+
+  rekapTabel = {
+    judul: 'REKAP GUDANG – ' + judul.toUpperCase(),
+    header: H,
+    rows: baris.map(r => [r.label, r.awal, r.masuk, r.keluar, r.akhir, r.order, r.siap, r.nMasuk, r.nKeluar, r.nStok])
+      .concat(tot ? [['TOTAL', tot.awal, tot.masuk, tot.keluar, tot.akhir, tot.order, tot.siap, tot.nMasuk, tot.nKeluar, tot.nStok]] : []),
+  };
+  renderAnomali();
+}
+
+function renderAnomali(){
+  const tanpaTgl = UNITS.filter(u => u.mI === null && u.fisik);
+  const kirimTanpaMasuk = UNITS.filter(u => u.mI === null && u.kI !== null);
+  const kirimSebelum = UNITS.filter(u => u.mI !== null && u.kI !== null && u.kI < u.mI);
+  const n = tanpaTgl.length + kirimTanpaMasuk.length + kirimSebelum.length;
+  if (!n) { el('rkAnomali').innerHTML = ''; return; }
+  window._anomali = { tanpaTgl, kirimTanpaMasuk, kirimSebelum };
+  el('rkAnomali').innerHTML = '<div class="peringatan" style="cursor:pointer" onclick="lihatAnomali()"><b>' + n + ' baris data tidak dihitung di rekap</b> karena tanggalnya tidak lengkap/tidak wajar (' +
+    tanpaTgl.length + ' stok tanpa tgl masuk, ' + kirimTanpaMasuk.length + ' terkirim tanpa tgl masuk, ' + kirimSebelum.length + ' tgl kirim sebelum tgl terima). Ketuk untuk melihat baris TRANSAKSI-nya.</div>';
+}
+function lihatAnomali(){
+  const a = window._anomali; const blok = (j, arr) => arr.length ? '<h4 style="margin:14px 0 4px">' + j + ' (' + arr.length + ')</h4>' + arr.map(u => '<div class="unit"><div class="isi"><div class="nm">Baris ' + u.row + ' · ' + esc(u.type) + '</div><div class="mt">Terima: ' + tglPendek(u.masuk) + ' · Order: ' + tglPendek(u.order) + ' · Kirim: ' + tglPendek(u.kirim) + ' · IMEI ' + esc(u.imei || '-') + '</div></div></div>').join('') : '';
+  bukaModal('<h3>Data perlu dirapikan</h3><div class="catatan">Perbaiki tanggalnya di sheet TRANSAKSI, lalu tekan Sinkron.</div>' + blok('Stok tanpa Tgl Di Terima / Tgl Beli', a.tanpaTgl) + blok('Terkirim tanpa Tgl Di Terima', a.kirimTanpaMasuk) + blok('Tgl Kirim lebih awal dari Tgl Di Terima', a.kirimSebelum));
+}
+
+function detailHari(ymd){ const d = dayIdx(ymd || hariIni()); detailPeriode(d, d, tglHari(idxYmd(d))); }
+function detailPeriode(a, b, label){
+  const masuk = UNITS.filter(u => u.mI !== null && u.mI >= a && u.mI <= b);
+  const keluar = UNITS.filter(u => u.kI !== null && u.kI >= a && u.kI <= b);
+  bukaModal('<h3>' + esc(label) + '</h3><div class="catatan" style="margin-top:0">' + masuk.length + ' unit masuk · ' + keluar.length + ' unit keluar</div>' +
+    '<div class="sub-tab"><button class="aktif" id="dtM" onclick="dtTab(1)">Masuk (' + masuk.length + ')</button><button id="dtK" onclick="dtTab(2)">Keluar (' + keluar.length + ')</button></div>' +
+    '<div id="dtMasuk">' + (masuk.length ? masuk.map(u => kartuUnit(u, 'masuk')).join('') : '<div class="kosong">Tidak ada</div>') + '</div>' +
+    '<div id="dtKeluar" style="display:none">' + (keluar.length ? kelompokCustomer(keluar) : '<div class="kosong">Tidak ada</div>') + '</div>');
+}
+function dtTab(n){ el('dtM').classList.toggle('aktif', n === 1); el('dtK').classList.toggle('aktif', n === 2); el('dtMasuk').style.display = n === 1 ? '' : 'none'; el('dtKeluar').style.display = n === 2 ? '' : 'none'; }
+
+function bukaSheet(){ if (URL_SHEET) window.open(URL_SHEET, '_blank'); else toast('Link spreadsheet belum tersedia, tekan Sinkron', 'warn'); }
+function unduhCsv(){
+  if (!rekapTabel) return;
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const csv = [rekapTabel.header].concat(rekapTabel.rows).map(r => r.map(q).join(';')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
+  a.download = 'rekap-gudang-' + rekapMode + '-' + hariIni() + '.csv'; a.click();
+}
+
+/* ================== STOK ================== */
+function bukaStok(k){ kategoriStok(k); buka('stok'); }
+function kategoriStok(k){
+  stKategori = k; stStatus = 'Semua'; stLimit = 150;
+  el('stSiap').classList.toggle('aktif', k === 'siap'); el('stOrder').classList.toggle('aktif', k === 'order'); el('stFisik').classList.toggle('aktif', k === 'fisik');
+  renderStok();
+}
+function renderStok(){
+  let list = UNITS.filter(u => stKategori === 'siap' ? u.siap : stKategori === 'order' ? u.booked : u.fisik);
+  const status = ['Semua', ...new Set(list.map(u => u.status || '-'))];
+  el('stChips').innerHTML = status.map(s => '<button class="chip' + (s === stStatus ? ' aktif' : '') + '" onclick="stStatus=\'' + esc(s) + '\';stLimit=150;renderStok()">' + esc(s) + (s === 'Semua' ? '' : ' · ' + list.filter(u => (u.status || '-') === s).length) + '</button>').join('');
+  if (stStatus !== 'Semua') list = list.filter(u => (u.status || '-') === stStatus);
+  const cab = el('stCabang').value; if (cab) list = list.filter(u => u.cabang === cab);
+  const q = el('stCari').value.trim().toLowerCase();
+  if (q) list = list.filter(u => (u.type + ' ' + u.imei + ' ' + u.cabang + ' ' + u.ket + ' ' + u.brand + ' ' + u.kel + ' ' + u.cust + ' ' + u.operator).toLowerCase().includes(q));
+  const urut = el('stUrut').value;
+  list.sort(urut === 'baru' ? (a, b) => (b.mI ?? -1) - (a.mI ?? -1) : urut === 'lama' ? (a, b) => (a.mI ?? 1e9) - (b.mI ?? 1e9) : urut === 'harga' ? (a, b) => b.hb - a.hb : (a, b) => a.type.localeCompare(b.type));
+  const judul = stKategori === 'siap' ? 'Sisa stok' : stKategori === 'order' ? 'Sudah order, belum dikirim' : 'Semua unit di gudang';
+  el('stJudul').innerHTML = judul + ' <small>' + fmt(list.length) + ' unit · ' + rpPendek(list.reduce((a, u) => a + u.hb, 0)) + '</small>';
+  el('stList').innerHTML = list.length ? list.slice(0, stLimit).map(u => kartuUnit(u, 'stok')).join('') : '<div class="kosong">Tidak ada unit</div>';
+  el('stLebih').style.display = list.length > stLimit ? '' : 'none';
+}
+
+/* ================== STOK OPNAME ================== */
+function cakupan(k){ opCakupan = k; opStatusPilih = null; el('opCkSiap').classList.toggle('aktif', k === 'siap'); el('opCkFisik').classList.toggle('aktif', k === 'fisik'); renderOpnameMulai(); }
+
+function unitCakupan(){
+  let list = UNITS.filter(u => opCakupan === 'siap' ? u.siap : u.fisik);
+  if (opStatusPilih) list = list.filter(u => opStatusPilih.has(u.status || '-'));
+  const cab = el('opCabang').value; if (cab) list = list.filter(u => u.cabang === cab);
+  return list;
+}
+
+function renderOpnameMulai(){
+  SESI = lsGet(LS_SESI);
+  if (SESI) { tampilJalan(); return; }
+  el('opMulai').style.display = ''; el('opJalan').style.display = 'none';
+  const base = UNITS.filter(u => opCakupan === 'siap' ? u.siap : u.fisik);
+  const st = [...new Set(base.map(u => u.status || '-'))];
+  if (!opStatusPilih) opStatusPilih = new Set(st);
+  el('opStatus').innerHTML = st.map(s => '<button class="chip' + (opStatusPilih.has(s) ? ' aktif' : '') + '" onclick="toggleOpStatus(\'' + esc(s) + '\')">' + esc(s) + ' · ' + base.filter(u => (u.status || '-') === s).length + '</button>').join('');
+  hitungCakupan();
+}
+function toggleOpStatus(s){ opStatusPilih.has(s) ? opStatusPilih.delete(s) : opStatusPilih.add(s); renderOpnameMulai(); }
+function hitungCakupan(){
+  const l = unitCakupan();
+  const tanpaImei = l.filter(u => u.imeiD.length < 5).length;
+  el('opInfo').innerHTML = '<b>' + fmt(l.length) + ' unit</b> akan dicek (' + rpPendek(l.reduce((a, u) => a + u.hb, 0)) + ').' +
+    (tanpaImei ? '<br>' + tanpaImei + ' unit tidak punya IMEI di data → dicek manual dengan tombol <b>Ada</b>.' : '');
+}
+
+function mulaiOpname(){
+  const list = unitCakupan();
+  if (!list.length) { toast('Tidak ada unit di cakupan', 'warn'); return; }
+  const n = new Date();
+  const id = 'SO-' + hariIni().replace(/-/g, '') + '-' + String(n.getHours()).padStart(2, '0') + String(n.getMinutes()).padStart(2, '0');
+  SESI = {
+    id, tanggal: hariIni(), mulai: jamSekarang(), petugas: PETUGAS,
+    cakupan: (opCakupan === 'siap' ? 'Sisa stok' : 'Sisa stok + sdh order') + ' | Status: ' + [...opStatusPilih].join(', ') + (el('opCabang').value ? ' | Cabang: ' + el('opCabang').value : ''),
+    items: list.map(u => ({ row: u.row, brand: u.brand, type: u.type, kel: u.kel, cabang: u.cabang, status: u.status, imeiData: u.imei, imeiD: u.imeiD, masuk: u.masuk, ket: u.ket, booked: u.booked, hasil: null, imeiScan: '', cara: '', waktu: '' })),
+    asing: []
+  };
+  simpanLokal(); tampilJalan(); toast('Sesi ' + id + ' dimulai', 'ok');
+}
+function simpanLokal(){ lsSet(LS_SESI, SESI); }
+
+function tampilJalan(){
+  el('opMulai').style.display = 'none'; el('opJalan').style.display = '';
+  el('opIdSesi').textContent = SESI.id + ' · ' + SESI.petugas;
+  updateProgress(); renderOpList();
+}
+function updateProgress(){
+  const tot = SESI.items.length, ada = SESI.items.filter(i => i.hasil === 'ADA').length;
+  el('opAda').textContent = fmt(ada); el('opTotal').textContent = fmt(tot);
+  el('opBar').style.width = (tot ? ada / tot * 100 : 0) + '%';
+  el('opSisaTag').textContent = fmt(tot - ada) + ' belum';
+  el('opAsingTag').textContent = fmt(SESI.asing.length) + ' tidak terdaftar';
+  el('cBelum').textContent = '(' + (tot - ada) + ')'; el('cAda').textContent = '(' + ada + ')'; el('cAsing').textContent = '(' + SESI.asing.length + ')';
+}
+function tabOpname(t){ opTab = t; document.querySelectorAll('.sub-tab button[data-t]').forEach(b => b.classList.toggle('aktif', b.dataset.t === t)); renderOpList(); }
+
+function renderOpList(){
+  if (!SESI) return;
+  const q = el('opCari').value.trim().toLowerCase();
+  const cocok = s => !q || s.toLowerCase().includes(q);
+  let html = '';
+  if (opTab === 'asing') {
+    const l = SESI.asing.filter(a => cocok(a.imeiScan + ' ' + (a.catatan || '')));
+    html = l.length ? l.map(a => '<div class="unit"><div class="ik" style="background:var(--kuning-bg);color:var(--kuning)">?</div><div class="isi"><div class="nm mono">' + esc(a.imeiScan) + '</div><div class="mt">' + esc(a.catatan || 'Tidak ada di daftar stok') + ' · ' + esc(a.waktu) + '</div></div><div class="kn"><button class="mini-btn btn-m" onclick="hapusAsing(\'' + esc(a.imeiScan) + '\')">Hapus</button></div></div>').join('') : '<div class="kosong">Belum ada IMEI asing</div>';
+  } else {
+    const l = SESI.items.map((it, i) => [it, i]).filter(([it]) => (opTab === 'ada' ? it.hasil === 'ADA' : it.hasil !== 'ADA') && cocok(it.type + ' ' + it.imeiData + ' ' + it.cabang + ' ' + (it.ket || '')));
+    l.sort((a, b) => opTab === 'ada' ? (b[0].waktu || '').localeCompare(a[0].waktu || '') : a[0].type.localeCompare(b[0].type));
+    html = l.length ? l.slice(0, 300).map(([it, i]) => {
+      const tombol = opTab === 'ada'
+        ? '<button class="mini-btn btn-m" onclick="batalAda(' + i + ')">Batal</button>'
+        : '<button class="mini-btn btn-s" onclick="tandaiAda(' + i + ')">Ada</button>';
+      const info = opTab === 'ada' ? (it.cara === 'SCAN' ? 'Scan ' : 'Manual ') + esc(it.waktu) + (it.imeiScan ? ' · <span class="mono">' + esc(it.imeiScan) + '</span>' : '') : esc(it.cabang) + ' · terima ' + tglPendek(it.masuk) + (it.ket && it.ket !== '-' ? ' · <i>' + esc(it.ket) + '</i>' : '');
+      return '<div class="unit"><div class="ik" style="' + (opTab === 'ada' ? 'background:var(--hijau-bg);color:var(--hijau)' : '') + '">' + (opTab === 'ada' ? '✓' : esc((it.brand || '?').slice(0, 2).toUpperCase())) + '</div><div class="isi"><div class="nm">' + esc(it.type) + ' <span style="color:var(--abu);font-weight:500">' + esc(it.kel) + '</span></div><div class="mt">' + tagStatus(it.status) + (it.booked ? ' <span class="tag t-order">Sdh order</span>' : '') + ' IMEI <span class="mono">' + esc(it.imeiData || '-') + '</span><br>' + info + '</div></div><div class="kn">' + tombol + '</div></div>';
+    }).join('') + (l.length > 300 ? '<div class="kosong">Menampilkan 300 dari ' + l.length + ' — gunakan pencarian</div>' : '') : '<div class="kosong">' + (opTab === 'ada' ? 'Belum ada unit yang dicek' : 'Semua unit sudah dicek 🎉') + '</div>';
+  }
+  el('opList').innerHTML = html;
+}
+
+function tandaiAda(i, imeiScan, cara){
+  const it = SESI.items[i];
+  it.hasil = 'ADA'; it.waktu = jamSekarang(); it.cara = cara || 'MANUAL'; it.imeiScan = imeiScan || '';
+  simpanLokal(); updateProgress(); renderOpList();
+}
+function batalAda(i){ const it = SESI.items[i]; it.hasil = null; it.waktu = ''; it.cara = ''; it.imeiScan = ''; simpanLokal(); updateProgress(); renderOpList(); toast('Dibatalkan: ' + it.type, 'warn'); }
+function hapusAsing(imei){ SESI.asing = SESI.asing.filter(a => a.imeiScan !== imei); simpanLokal(); updateProgress(); renderOpList(); }
+
+/* --- validasi IMEI (Luhn) --- */
+function luhn(s){ let sum = 0; for (let i = 0; i < s.length; i++) { let d = +s[s.length - 1 - i]; if (i % 2 === 1) { d *= 2; if (d > 9) d -= 9; } sum += d; } return sum % 10 === 0; }
+
+/** Proses satu kode (dari kamera atau ketik manual). */
+function prosesKode(raw, sumber){
+  if (!SESI) return;
+  const d = digits(raw);
+  if (d.length < 5) { tampilHasil('err', 'Kode tidak terbaca sebagai IMEI', esc(raw)); bunyi('err'); return; }
+  const imeiValid = d.length === 15 && luhn(d);
+  if (sumber === 'SCAN' && d.length >= 14 && !imeiValid) { tampilHasil('warn', 'Bukan IMEI (mungkin S/N atau barcode lain)', 'Arahkan ke barcode IMEI 1. Terbaca: <span class="mono">' + esc(d) + '</span>'); bunyi('warn'); return; }
+  if (sumber === 'SCAN' && d.length < 14) { tampilHasil('warn', 'Barcode ini bukan IMEI', 'Terbaca: <span class="mono">' + esc(raw) + '</span>'); bunyi('warn'); return; }
+
+  const key5 = d.slice(-5);
+  const cocok = (imeiData) => {
+    if (imeiData.length >= 15 && d.length >= 15) return imeiData === d;
+    return imeiData.length >= 5 && imeiData.slice(-5) === key5;
+  };
+  const kand = SESI.items.map((it, i) => [it, i]).filter(([it]) => cocok(it.imeiD));
+  const belum = kand.filter(([it]) => it.hasil !== 'ADA');
+
+  if (belum.length === 1) {
+    const [it, i] = belum[0]; tandaiAda(i, d, sumber);
+    tampilHasil('ok', '✓ ' + esc(it.type) + ' ' + esc(it.kel), 'IMEI data <span class="mono">' + esc(it.imeiData) + '</span> · ' + esc(it.cabang) + ' · ' + esc(it.status));
+    bunyi('ok'); return;
+  }
+  if (belum.length > 1) {
+    bunyi('warn');
+    bukaModal('<h3>Pilih unit yang sesuai</h3><div class="catatan" style="margin-top:0">IMEI <span class="mono">' + esc(d) + '</span> cocok dengan ' + belum.length + ' unit (5 angka terakhir sama). Pilih yang benar sesuai fisik unit:</div>' +
+      belum.map(([it, i]) => '<div class="unit"><div class="isi"><div class="nm">' + esc(it.type) + ' · ' + esc(it.kel) + '</div><div class="mt">' + tagStatus(it.status) + ' IMEI ' + esc(it.imeiData) + ' · ' + esc(it.cabang) + ' · baris ' + it.row + '</div></div><div class="kn"><button class="mini-btn btn-p" onclick="tandaiAda(' + i + ',\'' + d + '\',\'' + sumber + '\');tutupModal();toast(\'Ditandai ada\',\'ok\')">Pilih</button></div></div>').join(''));
+    return;
+  }
+  if (kand.length) {
+    const it = kand[0][0];
+    tampilHasil('warn', 'Sudah dicek sebelumnya', esc(it.type) + ' · dicek ' + esc(it.waktu)); bunyi('warn'); return;
+  }
+  // tidak ada di daftar sesi → cari info di seluruh TRANSAKSI
+  if (SESI.asing.some(a => a.imeiScan === d)) { tampilHasil('warn', 'IMEI ini sudah tercatat tidak terdaftar', '<span class="mono">' + esc(d) + '</span>'); bunyi('warn'); return; }
+  const g = UNITS.filter(u => u.imeiD.length >= 5 && (u.imeiD.length >= 15 && d.length >= 15 ? u.imeiD === d : u.imeiD.slice(-5) === key5));
+  let catatan = 'Tidak ada di TRANSAKSI';
+  if (g.length) {
+    const u = g.sort((a, b) => (b.mI ?? 0) - (a.mI ?? 0))[0];
+    if (u.kirim) catatan = 'Di data sudah DIKIRIM ' + tglPendek(u.kirim) + ' ke ' + (u.cust || '-') + ' (' + u.type + ', baris ' + u.row + ')';
+    else if (u.order) catatan = 'Sudah ORDER ' + tglPendek(u.order) + ' oleh ' + (u.cust || '-') + ', di luar cakupan (' + u.type + ', baris ' + u.row + ')';
+    else catatan = 'Ada di stok tapi di luar filter sesi (' + u.type + ', ' + u.status + ', ' + u.cabang + ', baris ' + u.row + ')';
+  }
+  SESI.asing.push({ imeiScan: d, waktu: jamSekarang(), catatan, cara: sumber });
+  simpanLokal(); updateProgress(); if (opTab === 'asing') renderOpList();
+  tampilHasil('err', '✗ Tidak terdaftar di daftar stok', '<span class="mono">' + esc(d) + '</span><br>' + esc(catatan));
+  bunyi('err');
+}
+
+function cekManual(){ const v = el('opManual').value.trim(); if (!v) return; prosesKode(v, 'KETIK'); el('opManual').value = ''; }
+
+function tampilHasil(jenis, judul, isi){ const h = el('opHasil'); h.className = 'hasil-scan ' + jenis; h.innerHTML = '<b>' + judul + '</b>' + (isi || ''); }
+
+let audioCtx;
+function bunyi(j){
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.frequency.value = j === 'ok' ? 1250 : j === 'warn' ? 660 : 300; o.type = 'square';
+    g.gain.value = 0.06; o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + (j === 'ok' ? 0.12 : 0.3));
+  } catch (e) {}
+  if (navigator.vibrate) navigator.vibrate(j === 'ok' ? 80 : [120, 60, 120]);
+}
+
+/* --- kamera --- */
+async function toggleKamera(){ kameraAktif ? stopKamera() : startKamera(); }
+async function startKamera(){
+  if (typeof Html5Qrcode === 'undefined') { toast('Library scanner gagal dimuat, cek internet', 'err'); return; }
+  el('readerBox').style.display = '';
+  try {
+    if (!scanner) {
+      const F = Html5QrcodeSupportedFormats;
+      scanner = new Html5Qrcode('reader', { formatsToSupport: [F.CODE_128, F.CODE_39, F.CODE_93, F.EAN_13, F.ITF, F.QR_CODE, F.DATA_MATRIX], experimentalFeatures: { useBarCodeDetectorIfSupported: true }, verbose: false });
+    }
+    await scanner.start({ facingMode: 'environment' },
+      { fps: 20, qrbox: (w, h) => ({ width: Math.floor(w * 0.92), height: Math.max(80, Math.floor(h * 0.42)) }), aspectRatio: 1.6,
+        videoConstraints: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 }, focusMode: 'continuous' } },
+      kode => {
+        const now = Date.now();
+        if (kode === lastCode && now - lastTime < 2500) return;   // cegah dobel
+        lastCode = kode; lastTime = now; prosesKode(kode, 'SCAN');
+      }, () => {});
+    kameraAktif = true;
+    el('btnKamera').querySelector('span').textContent = 'Tutup Kamera';
+    el('btnKamera').className = 'btn btn-g';
+  } catch (e) {
+    el('readerBox').style.display = 'none';
+    toast('Kamera tidak bisa dibuka: ' + (e.message || e) + '. Izinkan akses kamera di browser.', 'err');
+  }
+}
+async function stopKamera(){
+  try { if (scanner && kameraAktif) await scanner.stop(); } catch (e) {}
+  kameraAktif = false; el('readerBox').style.display = 'none';
+  el('btnKamera').querySelector('span').textContent = 'Buka Kamera Scan';
+  el('btnKamera').className = 'btn btn-p';
+}
+
+/* --- selesai / batal --- */
+function batalOpname(){
+  bukaModal('<h3>Batalkan sesi opname?</h3><p class="catatan">Semua hasil scan di sesi ini akan dihapus dan tidak disimpan ke sheet.</p><div class="baris" style="margin-top:14px"><button class="btn btn-g" style="flex:1" onclick="tutupModal()">Tidak</button><button class="btn btn-m" style="flex:1" onclick="hapusSesi()">Ya, batalkan</button></div>');
+}
+function hapusSesi(){ stopKamera(); lsDel(LS_SESI); SESI = null; opStatusPilih = null; tutupModal(); renderOpnameMulai(); toast('Sesi dibatalkan', 'warn'); }
+
+function selesaiOpname(){
+  const tot = SESI.items.length, ada = SESI.items.filter(i => i.hasil === 'ADA').length;
+  const hilang = SESI.items.filter(i => i.hasil !== 'ADA');
+  bukaModal('<h3>Selesaikan stok opname?</h3>' +
+    '<div class="grid g3" style="margin:12px 0"><div class="stat" style="cursor:default"><div class="lbl">Ada</div><div class="val" style="color:var(--hijau)">' + ada + '</div></div>' +
+    '<div class="stat" style="cursor:default"><div class="lbl">Tidak ditemukan</div><div class="val" style="color:var(--merah)">' + hilang.length + '</div></div>' +
+    '<div class="stat" style="cursor:default"><div class="lbl">Tidak terdaftar</div><div class="val" style="color:var(--kuning)">' + SESI.asing.length + '</div></div></div>' +
+    '<div class="catatan">Akurasi: <b>' + (tot ? (ada / tot * 100).toFixed(1) : 0) + '%</b>. Unit yang belum dicek akan disimpan sebagai <b>TIDAK DITEMUKAN</b>.</div>' +
+    '<input class="inp" id="opCatatan" placeholder="Catatan (opsional)" style="width:100%;margin-top:10px">' +
+    (hilang.length ? '<h4 style="margin:14px 0 4px">Tidak ditemukan (' + hilang.length + ')</h4>' + hilang.slice(0, 60).map(it => '<div class="mt" style="padding:4px 0;border-bottom:1px solid #EEF2F8;font-size:12.5px">' + esc(it.type) + ' · <span class="mono">' + esc(it.imeiData || '-') + '</span> · ' + esc(it.cabang) + '</div>').join('') + (hilang.length > 60 ? '<div class="catatan">…dan ' + (hilang.length - 60) + ' lainnya</div>' : '') : '') +
+    '<div class="baris" style="margin-top:14px"><button class="btn btn-g" style="flex:1" onclick="tutupModal()">Lanjut scan</button><button class="btn btn-h" style="flex:2" onclick="kirimOpname()">Simpan ke Sheet</button></div>');
+}
+
+async function kirimOpname(){
+  const catatan = (el('opCatatan') || {}).value || '';
+  const items = SESI.items.map(it => ({ row: it.row, brand: it.brand, type: it.type, kel: it.kel, cabang: it.cabang, status: it.status, imeiData: it.imeiData, imeiScan: it.imeiScan, hasil: it.hasil === 'ADA' ? 'ADA' : 'TIDAK DITEMUKAN', cara: it.cara, waktu: it.waktu, catatan: it.booked ? 'Sudah order belum kirim' : '' }))
+    .concat(SESI.asing.map(a => ({ row: '', brand: '', type: '', kel: '', cabang: '', status: '', imeiData: '', imeiScan: a.imeiScan, hasil: 'TIDAK TERDAFTAR', cara: a.cara, waktu: a.waktu, catatan: a.catatan })));
+  loading(true, 'Menyimpan hasil opname…');
+  try {
+    const r = await api('simpanOpname', { sesi: { id: SESI.id, tanggal: SESI.tanggal, mulai: SESI.mulai, selesai: jamSekarang(), petugas: SESI.petugas, cakupan: SESI.cakupan, catatan, items } });
+    stopKamera(); lsDel(LS_SESI); SESI = null; opStatusPilih = null; tutupModal();
+    renderOpnameMulai(); muatRiwayat();
+    toast('Tersimpan: ' + r.ada + ' ada, ' + r.tidakDitemukan + ' tidak ditemukan', 'ok');
+  } catch (e) { toast('Gagal simpan: ' + e.message + ' — data scan tetap aman di HP, coba lagi.', 'err'); }
+  loading(false);
+}
+
+async function muatRiwayat(){
+  el('opRiwayat').innerHTML = '<div class="kosong">Memuat…</div>';
+  try {
+    const l = await api('riwayatOpname');
+    el('opRiwayat').innerHTML = l.length ? l.map(s => '<div class="unit" style="cursor:pointer" onclick="detailRiwayat(\'' + esc(s.id) + '\')"><div class="ik">SO</div><div class="isi"><div class="nm">' + esc(s.id) + '</div><div class="mt">' + esc(s.petugas) + ' · ' + esc(s.mulai) + '–' + esc(s.selesai) + '<br>' + esc(s.cakupan) + '</div></div><div class="kn"><div style="font-weight:800;color:var(--biru)">' + esc(s.akurasi) + '</div><div style="color:var(--abu)">' + s.ada + '/' + s.total + '</div>' + (s.tidakTerdaftar ? '<div style="color:var(--kuning)">+' + s.tidakTerdaftar + ' asing</div>' : '') + '</div></div>').join('') : '<div class="kosong">Belum ada riwayat</div>';
+  } catch (e) { el('opRiwayat').innerHTML = '<div class="kosong">' + esc(e.message) + '</div>'; }
+}
+async function detailRiwayat(id){
+  loading(true, 'Memuat detail…');
+  try {
+    const l = await api('detailOpname', { id });
+    const grup = h => l.filter(x => x.hasil === h);
+    const blok = (j, arr, warna) => arr.length ? '<h4 style="margin:14px 0 4px;color:' + warna + '">' + j + ' (' + arr.length + ')</h4>' + arr.map(x => '<div class="mt" style="padding:5px 0;border-bottom:1px solid #EEF2F8;font-size:12.5px">' + esc(x.type || '-') + ' · <span class="mono">' + esc(x.imeiData || x.imeiScan || '-') + '</span>' + (x.cabang ? ' · ' + esc(x.cabang) : '') + (x.catatan ? '<br><i>' + esc(x.catatan) + '</i>' : '') + '</div>').join('') : '';
+    bukaModal('<h3>' + esc(id) + '</h3>' + blok('Tidak ditemukan', grup('TIDAK DITEMUKAN'), 'var(--merah)') + blok('Tidak terdaftar', grup('TIDAK TERDAFTAR'), 'var(--kuning)') + blok('Ada', grup('ADA'), 'var(--hijau)'));
+  } catch (e) { toast(e.message, 'err'); }
+  loading(false);
+}
+
+/* ================== START ================== */
+(function init(){
+  el('rgTgl').value = hariIni();
+  const lg = lsGet(LS_LOGIN);
+  if (API_URL_BAWAAN) el('lgUrlBox').style.display = 'none';
+  if (lg && lg.url && !API_URL_BAWAAN) { API_URL = lg.url; el('lgUrl').value = lg.url; }
+  if (lg && lg.pin && API_URL) { el('lgNama').value = lg.nama || ''; el('lgPin').value = lg.pin; PETUGAS = lg.nama; PIN = lg.pin; el('login').style.display = 'none'; muatData(); }
+  el('lgPin').addEventListener('keydown', e => { if (e.key === 'Enter') masuk(); });
+})();
+</script>
+</body>
+</html>
